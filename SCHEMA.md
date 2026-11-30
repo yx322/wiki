@@ -63,6 +63,7 @@ sha256: <hex digest of body content>
 - llm — 大语言模型基础
 - deep-learning — 深度学习基础（激活函数、损失函数、训练）
 - agent — AI Agent 架构
+- skillforge — SkillForge 扩展运行时
 - cot — 思维链 / Chain of Thought
 - tool-calling — 工具调用
 - memory — Agent 记忆系统

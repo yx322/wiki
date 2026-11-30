@@ -258,3 +258,11 @@
 - Inline links：思维链→[[narrow-cot-thin-loop]]、ReAct→[[agent-loop]]、多 Agent 编排→[[chatbot-to-agentic-ai]]；文末新增「参见」节
 - Updated: index.md (Concepts +1, Total pages: 94)
 - Updated: README.md（徽章 94、演进方向行补 [[infinite-mind]]、页脚 94 页）
+
+## [2026-11-17] update | SkillForge 重新识别 + 扩展机制入库
+- Source: D:\skillforge 代码与 docs/adr 0011-0013 现场核实（yx 分支 ff973c1，依据 ADR 与代码事实，非逐字收录）
+- Created: concepts/extension-mechanism.md（ADR-0011 扩展机制设计：内核边界/双扩展面/三种 hook 语义+否决型/事件协议/会话模型/加载与失败策略/落地状态/被否方案负空间）
+- Updated: entities/skillforge.md（架构图补 ext 层、演进表补 ADR-0011 行、新增扩展机制节、参见补链接；修正 frontmatter 误写的 updated 2026-12-19）
+- Updated: SCHEMA.md（taxonomy 补 skillforge 标签——实体页此前已在用但未入 taxonomy）
+- Updated: index.md (Concepts +1, Total pages: 95)
+- Updated: README.md（徽章 95、知识版图新增「扩展机制」行、页脚 95 页）

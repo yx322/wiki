@@ -1,9 +1,9 @@
 ---
 title: SkillForge
 created: 2026-07-21
-updated: 2026-12-19
+updated: 2026-11-17
 type: entity
-tags: [agent, skillforge, architecture, adr-0006]
+tags: [agent, skillforge, architecture, adr-0006, adr-0011]
 sources: [raw/articles/skillforge-project-analysis.md]
 confidence: high
 ---
@@ -29,6 +29,12 @@ AI Agent 技能运行时环境（v0.1.1），让 AI Agent 拥有可插拔的"技
          ↓
   context.py (Agent 上下文管理)
          ↓
+  ext/ (扩展机制，ADR-0011)
+    ├─ loader.py (白名单加载 + 事务性回滚)
+    ├─ hooks.py (生命周期埋点派发)
+    ├─ bus.py (用户端事件 RPC + POST /ext/call)
+    └─ session.py (SessionBinding 会话切换原语)
+         ↓
   engine/ (自研引擎，ADR-0006)
     ├─ llm.py (while 工具循环 + openai SDK 直连)
     └─ skill.py (技能加载/解析/gate 机制)
@@ -47,6 +53,7 @@ AI Agent 技能运行时环境（v0.1.1），让 AI Agent 拥有可插拔的"技
 | ADR-0005 | agno + hermes | SurrealDB | 任务记忆设计 |
 | ADR-0006 | **自研引擎** | SurrealDB | 摆脱 agno/hermes 依赖 |
 | ADR-0007 | 自研引擎 | **PostgreSQL** | 记忆存储迁移 |
+| ADR-0011 | 自研引擎 | PostgreSQL | **扩展机制**：hooks/events 双扩展面，业务语义外移扩展 |
 
 ## 关键设计决策
 
@@ -92,6 +99,18 @@ while True:
 - **任务记忆 gate**：`run_skill_script` 执行前检查任务完成状态
 - **最大步数限制**：`max_steps=10` 防死循环
 
+## 扩展机制（ADR-0011，2026-11）
+
+核心从"功能容器"改为"协议容器"：业务语义外移到进程内可信扩展，白名单即安全边界。
+
+- **双扩展面**：hooks（框架→扩展，9 个 llm.* 生命周期埋点）+ events（用户端→扩展 RPC，WS type=ext 与 POST /ext/call 双传输，{code,msg,data} 信封）
+- **三种 hook 语义**：普通（叠加观察）/ provider（单 handler 换实现，skill.* 占位）/ 链式（首个非 None 胜出，auth 预留）；否决型抛 HookRejected 中断
+- **会话原语**：核心只保留 SessionBinding 切换；上下文按 sid 现取，换 sid 即空上下文；同连接切换不重连
+- **history 扩展**：agent_sessions 表（uuidv7/置顶/软删除）+ 七个事件；结构化块（chart/table/image/form）经 session_message_blocks 暂存、assistant 落库同事务认领
+- **状态**：ADR-0012/0013（skill/auth 内置扩展化）已接受未实施
+
+详见 [[extension-mechanism]]。
+
 ## 记忆系统
 
 使用 **PostgreSQL** 存储三层记忆（从 SurrealDB 迁移完成，ADR-0007）：
@@ -112,6 +131,7 @@ while True:
 | `skillforge init` | 初始化新项目 |
 
 ## 参见
+- [[extension-mechanism]] — 扩展机制设计（ADR-0011）
 - [[agent-memory]] — 记忆架构
 - [[task-memory-ticket]] — 任务记忆（ADR-0005）
 - [[prefix-checkpoint]] — Prefix Checkpoint 压缩机制
