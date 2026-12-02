@@ -2,7 +2,7 @@
 
 > Content catalog. Every wiki page listed under its type with a one-line summary.
 > Read this first to find relevant pages for any query.
-> Last updated: 2026-11-17 | Total pages: 95
+> Last updated: 2026-11-17 | Total pages: 96
 
 ## Entities
 
@@ -100,6 +100,7 @@
 - [[chatbot-to-agentic-ai]] — 从 Chatbot 到 Agentic AI：三层演进——模型慢思考（CoT/ToT/ReAct）、多 Agent 编排（工具调用/多智能体）、落地阵痛（上下文鸿沟/Demo→鲁棒性）
 - [[infinite-mind]] — 无限心智：Ivan Zhao 的认知生产力概念（奇迹材料史、永不疲倦/劳动力/重塑组织）+ 普通人四条破局（导演思维/外挂团队/真实世界连接/好奇心）
 - [[extension-mechanism]] — SkillForge 扩展机制：hooks/events 双扩展面 + 三种 hook 语义，业务住进扩展，核心只留会话切换原语
+- [[structured-output]] — LLM 结构化输出：约束解码原理、strict 两档（json_object/json_schema）、按输出通道锁死（tool arguments strict）、校验重试闭环
 
 ## Comparisons
 

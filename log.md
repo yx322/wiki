@@ -266,3 +266,9 @@
 - Updated: SCHEMA.md（taxonomy 补 skillforge 标签——实体页此前已在用但未入 taxonomy）
 - Updated: index.md (Concepts +1, Total pages: 95)
 - Updated: README.md（徽章 95、知识版图新增「扩展机制」行、页脚 95 页）
+
+## [2026-11-17] create | LLM 结构化输出：约束解码与按通道锁死（对话整理）
+- Source: 对话内容（无 raw 文件，sources 为空；依据 OpenAI 兼容 API 机制与 skillforge 源码核实，非逐字收录）
+- Created: concepts/structured-output.md（四层保证体系；约束解码原理——token 掩码状态机、错误生成前排除；strict schema 要求——全 required/可选字段 type union/语义约束常被忽略/截断是唯一残缺；按输出通道施加约束——tool arguments 机器可读锁死 vs assistant 文本不约束；messages 四角色速记；skillforge 落地现状——response_format 零命中、最划算一步是 _SKILL_TOOLS 开 strict）
+- Updated: index.md (Concepts +1, Total pages: 96)
+- Updated: README.md（徽章 96、知识版图新增「结构化输出」行、页脚 96 页）
