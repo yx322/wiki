@@ -74,7 +74,7 @@ while True:
 - **ConversationMemory 注入位**：循环前注入 checkpoint + 增量消息
 - **记忆事件拦截**：RunCompleted 时写 assistant 消息到数据库
 - **任务记忆 gate**：`run_skill_script` 执行前检查任务完成状态
-- **最大步数限制**：`max_steps=10` 防死循环
+- **最大步数限制**：`max_tool_steps` 默认 20，可配置（ADR-0010），防死循环
 
 ## 扩展机制（ADR-0011，2026-11）
 

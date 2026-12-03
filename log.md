@@ -279,3 +279,10 @@
 - Updated: entities/skillforge.md（旧"当前架构"ASCII 块已过时，替换为指向 skillforge-architecture 的链接；参见补链接）
 - Updated: index.md (Entities +1, Total pages: 97)
 - Updated: README.md（徽章 97、知识版图新增「架构总览」行、页脚 97 页）
+
+## [2026-11-17] create | SkillForge 端到端流程（源码核实）
+- Source: D:\skillforge yx 分支 ff973c1 源码逐点核实（本会话识别产出，非逐字收录）
+- Created: entities/skillforge-flow.md（总览图 + 六阶段拆解：启动/建连认证/一轮对话核心循环/实时推送/用户端事件/CLI 差异；五条关键不变量——身份只来自接入层、上下文按 sid 现取、blocks 同事务认领、gate 只拦 agent 工具路径、错误永不静默吞掉）
+- Updated: entities/skillforge.md（max_steps=10 过时值修正为 max_tool_steps 默认 20 可配置，ADR-0010）
+- Updated: index.md (Entities +1, Total pages: 98)
+- Updated: README.md（徽章 98、架构总览行补 flow 链接、页脚 98 页）
