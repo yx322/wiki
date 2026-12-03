@@ -2,7 +2,7 @@
 
 > Content catalog. Every wiki page listed under its type with a one-line summary.
 > Read this first to find relevant pages for any query.
-> Last updated: 2026-11-17 | Total pages: 96
+> Last updated: 2026-11-17 | Total pages: 97
 
 ## Entities
 
@@ -18,6 +18,7 @@
 - [[lakekeeper]] — 自建 Iceberg REST Catalog，标准协议，元数据存 PG
 - [[daft]] — 分布式多模态 DataFrame，Rust 引擎 + Ray 集群 + 图像/张量/嵌入一等公民
 - [[skillforge]] — AI Agent 技能运行时环境，可插拔技能 + 记忆持久化 + 推送/回调闭环
+- [[skillforge-architecture]] — SkillForge 分层架构图：接入/扩展/引擎/记忆/推送五层 + 技能面 + 一轮 WS 时序
 - [[deepagents]] — LangChain 深度任务 Agent 库，LangGraph 薄封装 + todo/子代理/虚拟文件系统
 - [[surrealdb]] — 多模型数据库，支持向量搜索、全文检索、图数据库
 - [[fjall]] — 纯 Rust 嵌入式 LSM-Tree KV 引擎，本地 NVMe 极致性能

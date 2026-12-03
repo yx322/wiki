@@ -272,3 +272,10 @@
 - Created: concepts/structured-output.md（四层保证体系；约束解码原理——token 掩码状态机、错误生成前排除；strict schema 要求——全 required/可选字段 type union/语义约束常被忽略/截断是唯一残缺；按输出通道施加约束——tool arguments 机器可读锁死 vs assistant 文本不约束；messages 四角色速记；skillforge 落地现状——response_format 零命中、最划算一步是 _SKILL_TOOLS 开 strict）
 - Updated: index.md (Concepts +1, Total pages: 96)
 - Updated: README.md（徽章 96、知识版图新增「结构化输出」行、页脚 96 页）
+
+## [2026-11-17] create | SkillForge 架构图（源码核实）
+- Source: D:\skillforge yx 分支 ff973c1 源码逐点核实（本会话识别产出，非逐字收录）
+- Created: entities/skillforge-architecture.md（分层架构图六层——接入/会话原语/扩展/引擎/记忆/推送 + 外部依赖；技能子进程与技能面图（skills_registry/gate/skill_business 行级可见性/push_back 认领链）；一轮 WS 对话时序；要点一句话分工）
+- Updated: entities/skillforge.md（旧"当前架构"ASCII 块已过时，替换为指向 skillforge-architecture 的链接；参见补链接）
+- Updated: index.md (Entities +1, Total pages: 97)
+- Updated: README.md（徽章 97、知识版图新增「架构总览」行、页脚 97 页）

@@ -18,32 +18,9 @@ AI Agent 技能运行时环境（v0.1.1），让 AI Agent 拥有可插拔的"技
 
 ## 架构演进
 
-### 当前架构（ADR-0006 完成后）
+### 当前架构
 
-```
-用户请求 (HTTP/WebSocket/CLI)
-         ↓
-     api_server.py (FastAPI)
-         ↓
-  config.py / core.py / auth_context.py
-         ↓
-  context.py (Agent 上下文管理)
-         ↓
-  ext/ (扩展机制，ADR-0011)
-    ├─ loader.py (白名单加载 + 事务性回滚)
-    ├─ hooks.py (生命周期埋点派发)
-    ├─ bus.py (用户端事件 RPC + POST /ext/call)
-    └─ session.py (SessionBinding 会话切换原语)
-         ↓
-  engine/ (自研引擎，ADR-0006)
-    ├─ llm.py (while 工具循环 + openai SDK 直连)
-    └─ skill.py (技能加载/解析/gate 机制)
-         ↓
-  mem/ (记忆系统，PostgreSQL)
-    ├─ conversation.py (对话记忆 ConversationMemory)
-    ├─ task.py (任务记忆 tasks/task_items)
-    └─ long_term.py (长期记忆 memories)
-```
+完整分层架构图、技能面与一轮 WS 请求时序见 [[skillforge-architecture]]（ext/ 扩展机制 ADR-0011 已入架构）。
 
 ### 架构演进历程
 
@@ -131,6 +108,7 @@ while True:
 | `skillforge init` | 初始化新项目 |
 
 ## 参见
+- [[skillforge-architecture]] — 分层架构图与时序
 - [[extension-mechanism]] — 扩展机制设计（ADR-0011）
 - [[agent-memory]] — 记忆架构
 - [[task-memory-ticket]] — 任务记忆（ADR-0005）
