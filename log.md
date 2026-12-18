@@ -295,3 +295,8 @@
 - Updated: entities/skillforge-architecture.md（加 2026-12-18 注：该图基于 11-17 yx 分支，列三处 main 变更并指向 skill-catalog）
 - Updated: index.md (Concepts +1, Total pages: 99)
 - Updated: README.md（徽章 99、知识版图新增「技能目录」行、页脚日期与页数 99）
+
+## [2026-12-18] update | skill-catalog 重写为更详细易读版
+- Source: 同页依据（D:\skillforge 代码与 git 历史核实 + 真实 22 技能目录实测）
+- Updated: concepts/skill-catalog.md（新增「0. 先弄懂问题」渐进披露三层与三方案对照表；旧版/中途 B+ / 新版各自拆成「想法→怎么做→实测→结局」；skills_tree 拆成扫描/树骨架/建索引/选技能/工具五步并贴真实 prompt 片段；新增「6. 一句话总结」；事实与数字未变）
+- index.md/README.md 页数不变（仍 99 页）
