@@ -1,7 +1,7 @@
 ---
 title: SkillForge 扩展机制（ADR-0011）
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-18
 type: concept
 tags: [agent, skillforge, architecture]
 sources: []
@@ -67,11 +67,12 @@ SkillForge 在 ADR-0011（2026-11-26 接受）落地的扩展机制，把框架�
 - 失败默认隔离（记 ERROR 跳过）；strict=true 宁可启动失败——不要带着缺失的会话接口对外服务
 - v1 不做热重载：进程内注册无法安全撤销，改扩展即重启
 
-## 落地状态（2026-11-17，yx 分支）
+## 落地状态（2026-12-07 更新，main `8260212`）
 
-- **已实施**：src/skillforge/ext/（loader/hooks/bus/manifest/api）、session.py、POST /ext/call、GET /admin/extensions；旧临时实现（sessions 表 + trg_touch_session 触发器 + /api/session-memory/* REST）整体删除
+- **已实施**（2026-11-17，yx 分支）：src/skillforge/ext/（loader/hooks/bus/manifest/api）、session.py、POST /ext/call、GET /admin/extensions；旧临时实现（sessions 表 + trg_touch_session 触发器 + /api/session-memory/* REST）整体删除
 - **history 扩展**（第一个住户）：agent_sessions 表（uuidv7/置顶/软删除）+ 七个事件（create/attach/rename/pin/list/messages/delete）+ 三个 hook（resolve/attach/turn.complete 自动标题）；结构化块（chart/table/image/form）经 session_message_blocks 暂存、assistant 落库时同事务认领进 session_messages.blocks，超 256KB 截断
-- **未实施**：ADR-0012（skill 运行时内置扩展化：四个 provider hook + builtin/skills_fs）、ADR-0013（auth 链式 hook + 登录/登出走事件）——PROVIDER_HOOKS 占位与 CLI load_extensions 已预埋契约
+- **ADR-0012/0013/0015 已实施**（2026-12-07 main）：ADR-0012 的 skill、ADR-0013 的 auth、ADR-0015 的 memory 全部外移为仓库根 `extensions/` 下的扩展（`skills_fs` / `skills_tree` / `auth` / `memory_pg` / `history`）；`builtin/` 目录取消，扩展不再分内置/外部，启用只看 `[extensions] enabled`。核心只经 provider hook 访问：`skill.*`、`auth.authenticate`（链式）、`memory.open`（provider）、`memory.task.gate`（链式）
+- **ADR-0014 扩展面收敛**：核心不再内置任何工具 schema 与提示词；`llm.tools`（`ToolSpec`，含 `uses_quota`）与 `llm.system_prompt` 由扩展提供。技能目录两版的对比见 [[skill-catalog]]
 
 ## 被否方案（设计负空间）
 

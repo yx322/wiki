@@ -286,3 +286,12 @@
 - Updated: entities/skillforge.md（max_steps=10 过时值修正为 max_tool_steps 默认 20 可配置，ADR-0010）
 - Updated: index.md (Entities +1, Total pages: 98)
 - Updated: README.md（徽章 98、架构总览行补 flow 链接、页脚 98 页）
+
+## [2026-12-18] create | SkillForge 技能目录与披露机制（旧版 → 新版）
+- Source: D:\skillforge 代码与 git 历史现场核实（main 8260212 / origin/yx 07b6604，依据代码与提交事实，非逐字收录）；真实目录 D:\communicate-skills\skills（22 个技能）实测
+- Created: concepts/skill-catalog.md（旧版核心内置 LocalSkills 全量常驻 8367 字符 → 中途 yx 两级 B+（SYSTEM.md/子技能一行短描述/get_system_catalog，19 技能 7975→6067 省 24%，未合入 main）→ 新版 skills_tree 树骨架 + FTS5 BM25 discover_skills，22 技能 1332 字符 -84%；四版对比表；实测边界：中文检索对措辞敏感（查工单/订单统计 0 命中）、logs 产物目录被当树节点、模板默认仍启用 skills_fs）
+- Updated: entities/skillforge.md（演进表补 ADR-0012/0013/0015 与 skills_tree 行；「三个内置 Skill 工具」改为旧版/新版两段；扩展机制状态改为已实施；参见补链接）
+- Updated: concepts/extension-mechanism.md（落地状态改为 2026-12-07 main：ADR-0012/0013/0015 已实施、extensions/ 仓库根、ADR-0014 扩展面收敛；替换原先「未实施」）
+- Updated: entities/skillforge-architecture.md（加 2026-12-18 注：该图基于 11-17 yx 分支，列三处 main 变更并指向 skill-catalog）
+- Updated: index.md (Concepts +1, Total pages: 99)
+- Updated: README.md（徽章 99、知识版图新增「技能目录」行、页脚日期与页数 99）

@@ -2,7 +2,7 @@
 
 > 一次编译、持续维护的个人知识库。基于 [Karpathy 的 LLM Wiki 模式](https://karpathy.bearblog.dev/keep-a-wiki/) —— 不做检索式 RAG，而是把知识**主动整理成互相链接的 Markdown 页面**，让 LLM（和我自己）能读懂、能溯源、能持续生长。
 
-[![Pages](https://img.shields.io/badge/pages-98-blue)](index.md) [![Mode](https://img.shields.io/badge/mode-wiki%20%2B%20raw-orange)]() [![Lang](https://img.shields.io/badge/language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red)]()
+[![Pages](https://img.shields.io/badge/pages-99-blue)](index.md) [![Mode](https://img.shields.io/badge/mode-wiki%20%2B%20raw-orange)]() [![Lang](https://img.shields.io/badge/language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red)]()
 
 ---
 
@@ -44,6 +44,7 @@ wiki/
 | 涌现式技能 | [[emergent-skill]] — 技能从使用中长出来，图可达性替代 ACL |
 | 技能直调 | [[skill-direct-invocation]] — 确定性操作绕过 LLM |
 | 扩展机制 | [[extension-mechanism]] — hooks/events 双扩展面：业务住进扩展，核心只留会话切换原语 |
+| 技能目录 | [[skill-catalog]] — 技能披露四版：旧版全量常驻 → yx 两级 B+（未合入）→ 新版树骨架 + BM25 发现 |
 | 结构化输出 | [[structured-output]] — 约束解码按通道锁死：tool arguments strict、strict 两档、校验重试闭环 |
 | 架构总览 | [[skillforge-architecture]] — 分层架构图 · [[skillforge-flow]] — 端到端全流程拆解 |
 | KV Cache | [[kv-cache]] — LLM 推理加速的核心机制 |
@@ -130,4 +131,4 @@ git clone https://github.com/yx322/wiki.git
 
 ---
 
-*最后更新：2026-11-17 · 共 98 页 · 持续生长中* 🌱
+*最后更新：2026-12-18 · 共 99 页 · 持续生长中* 🌱

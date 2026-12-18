@@ -1,7 +1,7 @@
 ---
 title: SkillForge
 created: 2026-07-21
-updated: 2026-11-17
+updated: 2026-12-18
 type: entity
 tags: [agent, skillforge, architecture, adr-0006, adr-0011]
 sources: [raw/articles/skillforge-project-analysis.md]
@@ -31,6 +31,8 @@ AI Agent 技能运行时环境（v0.1.1），让 AI Agent 拥有可插拔的"技
 | ADR-0006 | **自研引擎** | SurrealDB | 摆脱 agno/hermes 依赖 |
 | ADR-0007 | 自研引擎 | **PostgreSQL** | 记忆存储迁移 |
 | ADR-0011 | 自研引擎 | PostgreSQL | **扩展机制**：hooks/events 双扩展面，业务语义外移扩展 |
+| ADR-0012/0013/0015（2026-12） | 自研引擎 | PostgreSQL | skill / auth / memory 外移为 `extensions/` 扩展；核心不再内置工具 schema 与提示词（`llm.tools` / `llm.system_prompt` 由扩展提供） |
+| skills_tree（2026-12-07） | 自研引擎 | PostgreSQL | 技能目录两版并存：`skills_fs` 平铺常驻 / `skills_tree` 树骨架 + BM25 发现，见 [[skill-catalog]] |
 
 ## 关键设计决策
 
@@ -63,11 +65,15 @@ while True:
     # 继续循环
 ```
 
-### 三个内置 Skill 工具
+### 工具（旧版核心内置 → 新版由扩展提供）
+
+**旧版**（2026-12-07 前）三个工具 schema 写死在引擎 `_SKILL_TOOLS`：
 
 1. **`get_skill_instructions(skill_name)`** — 加载技能完整指令
 2. **`get_skill_reference(skill_name, reference_path)`** — 访问参考文档
 3. **`run_skill_script(skill_name, script_path, args)`** — 执行脚本（带任务记忆 gate）
+
+**新版**（2026-12-07 main）：核心不内置任何工具。`skills_fs` / `skills_tree` 经 `llm.tools` 返回 `ToolSpec`（含 handler 与 `uses_quota`），提示词经 `llm.system_prompt` 返回片段；`skills_tree` 多一个 `discover_skills` 做 BM25 选技能。任务 gate 归 `memory_pg` 扩展（`memory.task.gate`）。新旧四版对比与实测见 [[skill-catalog]]。
 
 ### 关键特性
 
@@ -84,7 +90,7 @@ while True:
 - **三种 hook 语义**：普通（叠加观察）/ provider（单 handler 换实现，skill.* 占位）/ 链式（首个非 None 胜出，auth 预留）；否决型抛 HookRejected 中断
 - **会话原语**：核心只保留 SessionBinding 切换；上下文按 sid 现取，换 sid 即空上下文；同连接切换不重连
 - **history 扩展**：agent_sessions 表（uuidv7/置顶/软删除）+ 七个事件；结构化块（chart/table/image/form）经 session_message_blocks 暂存、assistant 落库同事务认领
-- **状态**：ADR-0012/0013（skill/auth 内置扩展化）已接受未实施
+- **状态**：ADR-0012/0013/0015 已实施（2026-12-07 main）——skill / auth / memory 均为仓库根 `extensions/` 下的扩展，核心只经 provider hook 访问；ADR-0014 收敛扩展面（`llm.tools` / `llm.system_prompt` 也由扩展提供）
 
 详见 [[extension-mechanism]]。
 
@@ -110,6 +116,7 @@ while True:
 ## 参见
 - [[skillforge-architecture]] — 分层架构图与时序
 - [[extension-mechanism]] — 扩展机制设计（ADR-0011）
+- [[skill-catalog]] — 技能目录与披露机制四版对比（旧版全量常驻 → 新版树骨架 + BM25 发现）
 - [[agent-memory]] — 记忆架构
 - [[task-memory-ticket]] — 任务记忆（ADR-0005）
 - [[prefix-checkpoint]] — Prefix Checkpoint 压缩机制

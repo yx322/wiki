@@ -1,7 +1,7 @@
 ---
 title: SkillForge 架构图
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-18
 type: entity
 tags: [skillforge, architecture, agent]
 sources: []
@@ -9,6 +9,8 @@ confidence: high
 ---
 
 [[skillforge]] 的分层架构图与一轮请求时序（2026-11-17，yx 分支 ff973c1，依据源码逐点核实）。
+
+> **2026-12-18 注**：本页基于 2026-11-17 的 yx 分支（ff973c1）。main 分支（2026-12-07，`8260212`）已改三处：① 核心不再内置 `_SKILL_TOOLS`，工具与提示词改由扩展经 `llm.tools` / `llm.system_prompt` 提供；② `skills_registry` 已删除，技能运行时是仓库根 `extensions/skills_fs` / `extensions/skills_tree`；③ 记忆、认证、会话元数据分别归 `extensions/memory_pg` / `auth` / `history`。图中相应位置按旧版读，新版说明见 [[skill-catalog]] 与 [[extension-mechanism]]。
 
 ## 一、分层架构
 
